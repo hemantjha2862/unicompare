@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UniCompare — India's Online University Intelligence</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d0d0d;
+    --ink-2: #3a3a3a;
+    --ink-3: #7a7a7a;
+    --paper: #f5f2eb;
+    --paper-2: #eeebe2;
+    --paper-3: #e4e0d5;
+    --accent: #c8402a;
+    --accent-2: #1a3a5c;
+    --gold: #b8882a;
+    --green: #2a6644;
+    --border: rgba(13,13,13,0.12);
+    --border-strong: rgba(13,13,13,0.25);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.3rem;
+    letter-spacing: -0.03em;
+    color: var(--paper);
+  }
+  .logo span { color: var(--accent); }
+  .header-meta {
+    font-size: 0.78rem;
+    color: rgba(245,242,235,0.45);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 5rem 2.5rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -80px;
+    width: 420px; height: 420px;
+    border-radius: 50%;
+    background: rgba(200,64,42,0.08);
+    pointer-events: none;
+  }
+  .hero-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.2rem;
+    font-weight: 500;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.4rem, 5vw, 4.2rem);
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    margin-bottom: 1.2rem;
+    max-width: 700px;
+  }
+  .hero h1 em { color: var(--accent); font-style: normal; }
+  .hero p {
+    font-size: 1.05rem;
+    color: rgba(245,242,235,0.6);
+    max-width: 520px;
+    line-height: 1.65;
+    font-weight: 300;
+    margin-bottom: 2.5rem;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+  }
+  .hero-stat {}
+  .hero-stat .num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--paper);
+    line-height: 1;
+  }
+  .hero-stat .lbl {
+    font-size: 0.75rem;
+    color: rgba(245,242,235,0.4);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* FILTERS */
+  .controls {
+    background: var(--paper-2);
+    border-bottom: 1px solid var(--border);
+    padding: 1.2rem 2.5rem;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+    position: sticky;
+    top: 64px;
+    z-index: 90;
+  }
+  .search-wrap {
+    position: relative;
+    flex: 1;
+    min-width: 220px;
+    max-width: 360px;
+  }
+  .search-wrap svg {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.4;
+    pointer-events: none;
+  }
+  .search-wrap input {
+    width: 100%;
+    padding: 0.55rem 0.9rem 0.55rem 2.4rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    outline: none;
+    transition: border 0.15s;
+  }
+  .search-wrap input:focus { border-color: var(--accent); }
+  .filter-group {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .filter-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    font-weight: 500;
+  }
+  .filter-btn {
+    padding: 0.38rem 0.85rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 100px;
+    background: transparent;
+    color: var(--ink-2);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .filter-btn:hover { background: var(--paper-3); }
+  .filter-btn.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  select.filter-select {
+    padding: 0.42rem 2rem 0.42rem 0.75rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    cursor: pointer;
+    outline: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%230d0d0d' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.6rem center;
+  }
+  .results-count {
+    margin-left: auto;
+    font-size: 0.78rem;
+    color: var(--ink-3);
+    white-space: nowrap;
+  }
+  .view-toggle { display: flex; border: 1px solid var(--border-strong); border-radius: 6px; overflow: hidden; }
+  .view-btn {
+    padding: 0.42rem 0.7rem;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: var(--ink-3);
+    transition: all 0.15s;
+    display: flex; align-items: center;
+  }
+  .view-btn.active { background: var(--ink); color: var(--paper); }
+
+  /* MAIN */
+  main { padding: 2rem 2.5rem 4rem; max-width: 1500px; margin: 0 auto; }
+
+  /* GRID VIEW */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.25rem; }
+
+  /* CARD */
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: var(--border-strong);
+    box-shadow: 0 12px 32px rgba(13,13,13,0.1);
+  }
+  .card-header {
+    padding: 1.25rem 1.25rem 1rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  .card-title-group {}
+  .univ-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    margin-bottom: 0.3rem;
+  }
+  .univ-meta {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .tag {
+    font-size: 0.68rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 500;
+  }
+  .tag-type { background: var(--paper-3); color: var(--ink-2); }
+  .tag-naac {
+    background: #e8f3ee;
+    color: #1a5c38;
+  }
+  .tag-naac.ap { background: #e8f3ee; color: #1a5c38; }
+  .tag-naac.app { background: #d4edde; color: #0d4024; font-weight: 600; }
+  .tag-naac.a { background: #fdf3e3; color: #7a4f10; }
+  .abbr-badge {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.4rem;
+    color: var(--paper-3);
+    letter-spacing: -0.03em;
+    line-height: 1;
+    padding: 0.3rem 0;
+    min-width: 50px;
+    text-align: right;
+  }
+  .card-body { padding: 1rem 1.25rem; flex: 1; display: flex; flex-direction: column; gap: 0.75rem; }
+  .info-row { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; }
+  .info-label { font-size: 0.72rem; color: var(--ink-3); letter-spacing: 0.06em; text-transform: uppercase; }
+  .info-val { font-size: 0.85rem; color: var(--ink); font-weight: 400; text-align: right; max-width: 60%; }
+  .info-val.highlight { color: var(--accent-2); font-weight: 500; }
+  .programs-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 2px;
+  }
+  .prog-tag {
+    font-size: 0.67rem;
+    padding: 2px 7px;
+    background: var(--paper-2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--ink-2);
+    letter-spacing: 0.04em;
+  }
+  .usp-text {
+    font-size: 0.8rem;
+    color: var(--ink-2);
+    line-height: 1.55;
+    font-style: italic;
+    border-left: 2px solid var(--accent);
+    padding-left: 0.7rem;
+    margin-top: 2px;
+  }
+  .card-footer {
+    padding: 0.75rem 1.25rem;
+    background: var(--paper-2);
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-item { font-size: 0.75rem; color: var(--ink-3); }
+  .footer-item strong { color: var(--ink); font-weight: 500; }
+  .footer-nirf {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--ink-3);
+  }
+  .footer-nirf span { color: var(--gold); }
+  .visit-btn {
+    font-size: 0.75rem;
+    padding: 4px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    background: transparent;
+    color: var(--ink-2);
+    cursor: pointer;
+    text-decoration: none;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.12s;
+  }
+  .visit-btn:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+  /* LIST VIEW */
+  .list-view { display: none; }
+  .list-view.active { display: block; }
+  .grid.list-mode { display: none; }
+  .list-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+  .list-table th {
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    font-weight: 500;
+    padding: 0.6rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-strong);
+    background: var(--paper-2);
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+  }
+  .list-table th:hover { color: var(--ink); }
+  .list-table td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--ink-2);
+    vertical-align: middle;
+  }
+  .list-table tr:hover td { background: var(--paper-2); }
+  .list-table td:first-child { font-weight: 500; color: var(--ink); }
+  .list-table .naac-badge {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 0.7rem;
+    font-weight: 600;
+  }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(13,13,13,0.75);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--paper);
+    border-radius: 14px;
+    max-width: 760px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    border: 1px solid var(--border-strong);
+    animation: modalIn 0.22s ease;
+  }
+  @keyframes modalIn {
+    from { opacity: 0; transform: scale(0.96) translateY(12px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .modal-top {
+    padding: 2rem 2rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 14px 14px 0 0;
+    gap: 1rem;
+  }
+  .modal-title { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.5rem; letter-spacing: -0.03em; line-height: 1.2; }
+  .modal-subtitle { font-size: 0.85rem; color: rgba(245,242,235,0.5); margin-top: 0.3rem; font-weight: 300; }
+  .modal-close {
+    background: rgba(245,242,235,0.1);
+    border: 1px solid rgba(245,242,235,0.15);
+    color: var(--paper);
+    width: 32px; height: 32px;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    transition: background 0.12s;
+  }
+  .modal-close:hover { background: rgba(245,242,235,0.2); }
+  .modal-body { padding: 1.75rem 2rem; }
+  .modal-section { margin-bottom: 1.75rem; }
+  .modal-section:last-child { margin-bottom: 0; }
+  .section-title {
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    font-weight: 500;
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+  .modal-field {}
+  .mf-label { font-size: 0.72rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 2px; }
+  .mf-val { font-size: 0.9rem; color: var(--ink); line-height: 1.45; }
+  .mf-val a { color: var(--accent); text-decoration: none; }
+  .mf-val a:hover { text-decoration: underline; }
+  .accred-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .accred-chip {
+    font-size: 0.72rem;
+    padding: 3px 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    background: var(--paper-2);
+    color: var(--ink-2);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+  .usp-modal {
+    background: var(--paper-2);
+    border-left: 3px solid var(--accent);
+    padding: 0.9rem 1rem;
+    border-radius: 0 6px 6px 0;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: var(--ink-2);
+  }
+  .fee-box {
+    background: var(--accent-2);
+    color: white;
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-top: 0.5rem;
+  }
+  .fee-item .fee-lbl { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.6; }
+  .fee-item .fee-amt { font-family: 'Syne', sans-serif; font-size: 1.15rem; font-weight: 700; margin-top: 2px; }
+  .loan-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .loan-chip {
+    font-size: 0.75rem;
+    padding: 3px 10px;
+    border-radius: 4px;
+    background: #e8f3ee;
+    color: #1a5c38;
+    font-weight: 500;
+  }
+
+  /* EMPTY */
+  .empty-state {
+    padding: 4rem 2rem;
+    text-align: center;
+    color: var(--ink-3);
+    grid-column: 1/-1;
+  }
+  .empty-state .empty-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+  .empty-state p { font-size: 0.9rem; }
+
+  /* COMPARE BAR */
+  .compare-bar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0.9rem 2.5rem;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 150;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .compare-bar.visible { display: flex; }
+  .compare-bar-items { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; }
+  .compare-chip {
+    font-size: 0.78rem;
+    padding: 4px 10px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 4px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .compare-chip button { background: none; border: none; color: var(--paper); cursor: pointer; opacity: 0.6; font-size: 0.85rem; padding: 0; }
+  .compare-actions { display: flex; gap: 0.75rem; align-items: center; }
+  .compare-clear { font-size: 0.78rem; color: rgba(255,255,255,0.5); background: none; border: none; cursor: pointer; }
+  .compare-go {
+    padding: 0.5rem 1.25rem;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 0.12s;
+  }
+  .compare-go:hover { opacity: 0.85; }
+
+  /* COMPARE VIEW */
+  .compare-view {
+    display: none;
+    overflow-x: auto;
+  }
+  .compare-view.active { display: block; }
+  .compare-table { border-collapse: collapse; width: 100%; min-width: 600px; }
+  .compare-table th, .compare-table td {
+    padding: 0.7rem 1rem;
+    text-align: left;
+    border: 1px solid var(--border);
+    font-size: 0.82rem;
+    vertical-align: top;
+  }
+  .compare-table th { background: var(--paper-2); font-weight: 500; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); }
+  .compare-table .row-label { background: var(--paper-2); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); font-weight: 500; white-space: nowrap; }
+  .compare-table .univ-header { background: var(--ink); color: var(--paper); font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.88rem; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    header, .controls, main { padding-left: 1.2rem; padding-right: 1.2rem; }
+    .hero { padding: 3rem 1.2rem; }
+    .grid { grid-template-columns: 1fr; }
+    .modal-grid { grid-template-columns: 1fr; }
+    .modal-body { padding: 1.25rem; }
+    .modal-top { padding: 1.5rem 1.25rem 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Uni<span>Compare</span></div>
+  <div class="header-meta">16 Universities &nbsp;·&nbsp; India Online Education</div>
+</header>
+
+<div class="hero">
+  <div class="hero-label">Intelligence Platform</div>
+  <h1>Find your perfect <em>online</em> university.</h1>
+  <p>Comprehensive data on India's top online universities — accreditations, programs, fees, USPs, and everything in between. All in one place.</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="num">16</div><div class="lbl">Universities</div></div>
+    <div class="hero-stat"><div class="num">6</div><div class="lbl">A++ Rated</div></div>
+    <div class="hero-stat"><div class="num">40+</div><div class="lbl">Programs</div></div>
+    <div class="hero-stat"><div class="num">5</div><div class="lbl">Loan Partners</div></div>
+  </div>
+</div>
+
+<div class="controls">
+  <div class="search-wrap">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="5.5" cy="5.5" r="4.5" stroke="#0d0d0d" stroke-width="1.2"/><path d="M9 9l3.5 3.5" stroke="#0d0d0d" stroke-width="1.2" stroke-linecap="round"/></svg>
+    <input type="text" id="searchInput" placeholder="Search universities, programs, locations…">
+  </div>
+  <div class="filter-group">
+    <span class="filter-label">NAAC</span>
+    <button class="filter-btn active" data-naac="all">All</button>
+    <button class="filter-btn" data-naac="A++">A++</button>
+    <button class="filter-btn" data-naac="A+">A+</button>
+    <button class="filter-btn" data-naac="A">A</button>
+  </div>
+  <div class="filter-group">
+    <span class="filter-label">Type</span>
+    <select class="filter-select" id="typeFilter">
+      <option value="all">All Types</option>
+      <option value="Deemed">Deemed</option>
+      <option value="State Private">State Private</option>
+      <option value="Private">Private</option>
+    </select>
+  </div>
+  <div class="filter-group">
+    <span class="filter-label">Sort</span>
+    <select class="filter-select" id="sortFilter">
+      <option value="default">Default</option>
+      <option value="nirf">NIRF Rank</option>
+      <option value="legacy">Established</option>
+      <option value="name">Name A–Z</option>
+    </select>
+  </div>
+  <span class="results-count" id="resultsCount">16 results</span>
+  <div class="view-toggle">
+    <button class="view-btn active" id="gridViewBtn" title="Grid view">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><rect x="0" y="0" width="6" height="6" rx="1"/><rect x="8" y="0" width="6" height="6" rx="1"/><rect x="0" y="8" width="6" height="6" rx="1"/><rect x="8" y="8" width="6" height="6" rx="1"/></svg>
+    </button>
+    <button class="view-btn" id="listViewBtn" title="List view">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><rect x="0" y="1" width="14" height="2" rx="1"/><rect x="0" y="6" width="14" height="2" rx="1"/><rect x="0" y="11" width="14" height="2" rx="1"/></svg>
+    </button>
+  </div>
+</div>
+
+<main>
+  <div class="grid" id="gridView"></div>
+  <div class="list-view" id="listView">
+    <table class="list-table" id="listTable">
+      <thead>
+        <tr>
+          <th data-sort="name">University</th>
+          <th data-sort="location">Location</th>
+          <th data-sort="type">Type</th>
+          <th data-sort="legacy">Est.</th>
+          <th data-sort="nirf">NIRF</th>
+          <th data-sort="naac">NAAC</th>
+          <th>Programs (UG)</th>
+          <th>Programs (PG)</th>
+          <th>Loan Partners</th>
+        </tr>
+      </thead>
+      <tbody id="listBody"></tbody>
+    </table>
+  </div>
+</main>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modal"></div>
+</div>
+
+<div class="compare-bar" id="compareBar">
+  <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+    <span style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.1em; opacity:0.5;">Comparing</span>
+    <div class="compare-bar-items" id="compareItems"></div>
+  </div>
+  <div class="compare-actions">
+    <button class="compare-clear" id="clearCompare">Clear all</button>
+    <button class="compare-go" id="goCompare">Compare Now →</button>
+  </div>
+</div>
+
+<script>
+const universities = [
+  {
+    name: "Manipal Academy Of Higher Education",
+    abbr: "MAHE",
+    url: "https://www.onlinemanipal.com/",
+    location: "Karnataka",
+    type: "Deemed To Be University",
+    legacy: 1953,
+    nirf: 3,
+    naac: "A++",
+    intlAccred: "IOE, WES, ICAS, IQAS",
+    ugPrograms: ["BCOM", "BBA"],
+    ugEligibility: "50% in 12th",
+    pgPrograms: ["MBA", "MCA", "MSc(DS)", "MSc(BA)", "PGCP"],
+    pgEligibility: "50% and above in UG courses",
+    specialisation: "MBA – Pharmaceutical Management",
+    examPattern: "70:30 (30% internal, 70% term exam)",
+    passing: "40%",
+    loanPartners: ["TCPL", "Propelled", "Fibe"],
+    additionalCourse: "Coursera",
+    regFee: "₹1,500",
+    usp: "Coursera 10,000+ Courses access, Campus Immersion, AI Professor",
+    specialMode: "Single",
+    concessions: "Fee concession 5%; Full programme fee",
+    blockingAmt: "Reg – ₹1,500"
+  },
+  {
+    name: "Manipal University Jaipur",
+    abbr: "MUJ",
+    url: "https://www.onlinemanipal.com/",
+    location: "Jaipur",
+    type: "State Private University",
+    legacy: 2011,
+    nirf: 58,
+    naac: "A+",
+    intlAccred: "ACU, ICAS, IQAS, WES",
+    ugPrograms: ["BCA", "BBA", "BCom"],
+    ugEligibility: "10+2/10+3, 40% general, 35% reserved",
+    pgPrograms: ["MBA", "MCom", "MCA", "MAJMC", "MA Eco."],
+    pgEligibility: "50% general, 45% reserved (MCA: maths required)",
+    specialisation: "—",
+    examPattern: "70:30 (30% continuous, 70% proctored)",
+    passing: "40%",
+    loanPartners: ["Propelld", "TCPL", "Fibe", "Grayquest"],
+    additionalCourse: "Coursera",
+    regFee: "₹500",
+    usp: "Coursera 10,000+ Courses, Campus Immersion, 3 exams per day, 110+ hrs professional education, Bloomberg Terminal training with BMC certification",
+    specialMode: "Single/Dual",
+    concessions: "Full fees 10%; Annual fees 5%",
+    blockingAmt: "₹5,000"
+  },
+  {
+    name: "Sikkim Manipal University",
+    abbr: "SMU",
+    url: "https://www.onlinemanipal.com/",
+    location: "Sikkim",
+    type: "State Private University",
+    legacy: 1995,
+    nirf: "151-200",
+    naac: "A+",
+    intlAccred: "—",
+    ugPrograms: ["BA (Eng/Sociology/Pol Sci)", "BCom"],
+    ugEligibility: "10+2/10+3 just pass",
+    pgPrograms: ["MBA", "MCom", "MCA", "MA (Eng/Sociology/Pol Sci)"],
+    pgEligibility: "50% general, 45% reserved; MCA: maths or bridge course",
+    specialisation: "MBA – Systems, Operations & Supply Chain, Healthcare",
+    examPattern: "70:30 (30% continuous, 70% proctored)",
+    passing: "40%",
+    loanPartners: ["Fibe", "Propelld", "TCPL", "Grayquest"],
+    additionalCourse: "Foundation courses",
+    regFee: "₹500",
+    usp: "—",
+    specialMode: "Dual",
+    concessions: "—",
+    blockingAmt: "₹2,000 – ₹5,000"
+  },
+  {
+    name: "Lovely Professional University",
+    abbr: "LPU",
+    url: "https://www.lpuonline.com/",
+    location: "Punjab",
+    type: "Private University",
+    legacy: 2005,
+    nirf: 31,
+    naac: "A++",
+    intlAccred: "WES",
+    ugPrograms: ["BCA", "BA", "BBA"],
+    ugEligibility: "12th pass only",
+    pgPrograms: ["MBA", "MCA", "M.Com", "MA", "MSc (Maths & Eco)"],
+    pgEligibility: "MBA: Bachelor; M.Com: UG with Commerce; MCA: Maths/bridge",
+    specialisation: "—",
+    examPattern: "70:30 (30% continuous, 70% proctored)",
+    passing: "40%",
+    loanPartners: ["Avanse"],
+    additionalCourse: "—",
+    regFee: "₹600",
+    usp: "Campus immersion, mobile app study access, university cultural & sports events, research & entrepreneurship opportunities",
+    specialMode: "Dual",
+    concessions: "—",
+    blockingAmt: "Reg – ₹600"
+  },
+  {
+    name: "Chandigarh University",
+    abbr: "CU",
+    url: "https://www.onlinecu.in/",
+    location: "Chandigarh",
+    type: "State Private University",
+    legacy: 2012,
+    nirf: 19,
+    naac: "A+",
+    intlAccred: "NBA, ACCA, WES",
+    ugPrograms: ["BBA (Harvard)", "BCA (Harvard/Microsoft/NSDC)", "BA JMC", "BBA (ACCA)", "BBA Business Analytics (KPMG)"],
+    ugEligibility: "12th pass",
+    pgPrograms: ["MBA", "MBA Bus. Analytics (KPMG)", "MSc Data Science (Harvard)", "MCA (Harvard)", "MA (Eng/Eco)", "MSc Maths"],
+    pgEligibility: "UG pass; CA/ICWA for MBA; technical UG for MSc",
+    specialisation: "Brand Mgmt, Disaster Mgmt, International Relations",
+    examPattern: "70:30 (30% continuous, 70% proctored)",
+    passing: "40%",
+    loanPartners: ["Grayquest"],
+    additionalCourse: "—",
+    regFee: "₹1,000",
+    usp: "Ranked #1 Private University (QS Asia 2023), Harvard Business Publishing collaboration, up to 30% early bird scholarship, Limca Book of Records (placements), hard copies, campus immersion",
+    specialMode: "Dual",
+    concessions: "—",
+    blockingAmt: "₹10,000"
+  },
+  {
+    name: "Amity University",
+    abbr: "AU",
+    url: "https://amityonline.com/programs",
+    location: "Noida",
+    type: "State Private University",
+    legacy: 1986,
+    nirf: 22,
+    naac: "A+",
+    intlAccred: "WASC, QAA UK, WES, IAU",
+    ugPrograms: ["BA", "BCom", "BCom (Hons)", "BBA", "BCA"],
+    ugEligibility: "12th pass or diploma",
+    pgPrograms: ["MA", "MA PPG", "MA JMC", "MBA", "MCA", "M.Com"],
+    pgEligibility: "UG 40% for MBA (or Amity Test); MCA: Maths/bridge",
+    specialisation: "Hospitality Mgmt, Production & Ops, Global Finance, Insurance Mgmt",
+    examPattern: "70:30 (30% continuous, 70% proctored)",
+    passing: "40%",
+    loanPartners: ["TCPL", "Fibe", "Grayquest"],
+    additionalCourse: "6 certification courses",
+    regFee: "₹1,100 (incl. in fees)",
+    usp: "Hard books, campus immersion, 1st sem placement support, 6 free certification courses, scholarships, industry collab (TCS, HCL, Paytm, KPMG)",
+    specialMode: "Dual",
+    concessions: "Full fee: 8% UG, 12% PG; Annual: 5%",
+    blockingAmt: "₹5,000"
+  },
+  {
+    name: "Jain University",
+    abbr: "JU",
+    url: "https://onlinejain.com/",
+    location: "Bangalore",
+    type: "Deemed To Be University",
+    legacy: 1990,
+    nirf: 62,
+    naac: "A++",
+    intlAccred: "ACU, AUAP, ACCA Certified, WES",
+    ugPrograms: ["BBA", "BCom", "BCA", "BCom (ACCA)"],
+    ugEligibility: "12th pass only",
+    pgPrograms: ["MBA", "MCA", "M.Com", "MCom (ACCA)", "MA (Jainology/Eng/Eco/Public Policy)"],
+    pgEligibility: "50% general, 45% reserved (no bridge course)",
+    specialisation: "Entrepreneurship & Venture Creation, Business Intelligence & Analytics",
+    examPattern: "70:30 (30% continuous, 70% proctored)",
+    passing: "40%",
+    loanPartners: ["Avanse"],
+    additionalCourse: "₹20K LinkedIn Learning CC",
+    regFee: "₹2,500 + ₹3,000 exam/sem",
+    usp: "₹20K LinkedIn Learning, two-way live AV lectures, Foundit platform access",
+    specialMode: "Dual",
+    concessions: "—",
+    blockingAmt: "Reg – ₹2,500"
+  },
+  {
+    name: "NMIMS",
+    abbr: "NMIMS",
+    url: "https://online.nmims.edu/",
+    location: "Mumbai",
+    type: "Deemed To Be University",
+    legacy: 1981,
+    nirf: 52,
+    naac: "A++",
+    intlAccred: "—",
+    ugPrograms: ["BBA", "BCom"],
+    ugEligibility: "50% general, 45% reserved",
+    pgPrograms: ["MBA", "MBA WX"],
+    pgEligibility: "MBA: 50% general, 45% reserved; MBA WX: 55%/50% + 3 yrs exp",
+    specialisation: "—",
+    examPattern: "70:30 (30% continuous, 70% proctored)",
+    passing: "40%",
+    loanPartners: ["Propelled", "Avanse"],
+    additionalCourse: "—",
+    regFee: "₹1,200 + ₹800 exam/project",
+    usp: "Category 1 Autonomous University (UGC 2018); MHRD Category 1",
+    specialMode: "Single",
+    concessions: "—",
+    blockingAmt: "₹10,000 + Reg ₹1,200"
+  },
+  {
+    name: "D.Y. Patil University",
+    abbr: "DPU",
+    url: "https://www.dypatilonline.com/",
+    location: "Pune",
+    type: "Deemed To Be University",
+    legacy: 2003,
+    nirf: 44,
+    naac: "A++",
+    intlAccred: "—",
+    ugPrograms: ["BBA"],
+    ugEligibility: "12th pass only",
+    pgPrograms: ["MBA", "MCA"],
+    pgEligibility: "50% general, 45% reserved",
+    specialisation: "Fintech Management, AI & ML",
+    examPattern: "70:30 (30% continuous, 70% proctored)",
+    passing: "40%",
+    loanPartners: ["Propelled", "Avanse", "Fibe"],
+    additionalCourse: "—",
+    regFee: "—",
+    usp: "edX collaboration (1,000+ certificates) — Harvard, Columbia, NYU, UW, MIT. Category 1 Listed University.",
+    specialMode: "Single",
+    concessions: "—",
+    blockingAmt: "₹5,000"
+  },
+  {
+    name: "Parul University",
+    abbr: "PU",
+    url: "https://paruluniversity.online/",
+    location: "Vadodara",
+    type: "State Private University",
+    legacy: 2009,
+    nirf: "100+",
+    naac: "A++",
+    intlAccred: "WES",
+    ugPrograms: ["BA", "BCA", "BBA (with diploma)"],
+    ugEligibility: "12th pass",
+    pgPrograms: ["MA", "MCA", "MBA", "MSW", "MCom", "MSc Applied Maths"],
+    pgEligibility: "50% general, 45% reserved; technical BG for MCA; Maths compulsory",
+    specialisation: "Forensic Accounting & Corporate Fraud Investigation, Tourism & Event Mgmt",
+    examPattern: "70:30 (30% continuous, 70% proctored)",
+    passing: "40%",
+    loanPartners: ["Fibe (10.5% ROI)"],
+    additionalCourse: "7,000+ certification courses, ISO certified",
+    regFee: "₹500",
+    usp: "ISO certified, 7,000+ certification courses",
+    specialMode: "Single",
+    concessions: "—",
+    blockingAmt: "Reg – ₹500"
+  },
+  {
+    name: "Vivekananda Global University",
+    abbr: "VGU",
+    url: "https://onlinevgu.com/",
+    location: "Jaipur",
+    type: "State Private University",
+    legacy: 2012,
+    nirf: "—",
+    naac: "A+",
+    intlAccred: "WES, UGC, DEB, AICTE, AIU",
+    ugPrograms: ["BBA", "BCA", "BA"],
+    ugEligibility: "12th pass",
+    pgPrograms: ["MA", "MBA", "MCA", "MSc (Maths)"],
+    pgEligibility: "MCA: Maths/bridge; MSc: Maths in UG",
+    specialisation: "—",
+    examPattern: "70:30 (30% continuous, 70% proctored)",
+    passing: "40%",
+    loanPartners: ["Fibe (2.5% processing fee)"],
+    additionalCourse: "—",
+    regFee: "₹1,000 + ₹1,500 exam fee",
+    usp: "—",
+    specialMode: "Single",
+    concessions: "—",
+    blockingAmt: "Reg – ₹1,000"
+  },
+  {
+    name: "Alliance University",
+    abbr: "Alliance",
+    url: "https://allianceonline.edu.in/",
+    location: "Karnataka",
+    type: "State Private University",
+    legacy: 2010,
+    nirf: 71,
+    naac: "A+",
+    intlAccred: "—",
+    ugPrograms: ["BCom", "BBA"],
+    ugEligibility: "12th pass",
+    pgPrograms: ["MBA"],
+    pgEligibility: "50% general, 45% reserved",
+    specialisation: "Business Analytics & AI",
+    examPattern: "—",
+    passing: "—",
+    loanPartners: ["Grayquest"],
+    additionalCourse: "—",
+    regFee: "₹5,000 + exam fee",
+    usp: "—",
+    specialMode: "Single",
+    concessions: "—",
+    blockingAmt: "Reg – ₹5,000"
+  },
+  {
+    name: "OP Jindal Global University",
+    abbr: "Upgrade",
+    url: "https://jguonline.edu.in/",
+    location: "Sonipat",
+    type: "State Private University",
+    legacy: 2009,
+    nirf: "—",
+    naac: "A",
+    intlAccred: "IOE, AACSB",
+    ugPrograms: [],
+    ugEligibility: "—",
+    pgPrograms: ["MBA WX"],
+    pgEligibility: "50%; JMAT if below 50%",
+    specialisation: "Digital Finance, Strategy & Leadership, AI for Business",
+    examPattern: "—",
+    passing: "—",
+    loanPartners: ["Fibe", "Propelld"],
+    additionalCourse: "—",
+    regFee: "—",
+    usp: "Degree + specialisation certification (AACSB accredited)",
+    specialMode: "Single",
+    concessions: "—",
+    blockingAmt: "₹1,000"
+  },
+  {
+    name: "Uttaranchal University",
+    abbr: "UU",
+    url: "https://www.onlineuu.in/",
+    location: "Uttarakhand",
+    type: "State Private University",
+    legacy: 2013,
+    nirf: "100+",
+    naac: "A+",
+    intlAccred: "WURI, WES",
+    ugPrograms: ["BCA", "BBA", "BA"],
+    ugEligibility: "12th pass only",
+    pgPrograms: ["MCA", "MBA"],
+    pgEligibility: "UG 50% general, 45% reserved; or 2 yrs exp if < 50%",
+    specialisation: "—",
+    examPattern: "70:30 (30% continuous, 70% proctored)",
+    passing: "40%",
+    loanPartners: ["Fibe"],
+    additionalCourse: "—",
+    regFee: "—",
+    usp: "ISO Certified, WURI (World University with Real Impact), Infosys Springboard, virtual job fair, international faculty",
+    specialMode: "Single",
+    concessions: "—",
+    blockingAmt: "₹5,000"
+  },
+  {
+    name: "Jaypee Institute of Information Technology",
+    abbr: "JIIT",
+    url: "https://www.jiitonline.com/",
+    location: "Noida",
+    type: "Deemed To Be University",
+    legacy: 2001,
+    nirf: "151-200",
+    naac: "A",
+    intlAccred: "WES",
+    ugPrograms: ["BBA"],
+    ugEligibility: "12th pass",
+    pgPrograms: ["MBA (Harvard)"],
+    pgEligibility: "50% general, 45% reserved",
+    specialisation: "HRM, Financial Mgmt, Marketing, IT & Business Analytics",
+    examPattern: "70:30 (30% continuous, 70% proctored)",
+    passing: "40%",
+    loanPartners: ["Grayquest"],
+    additionalCourse: "—",
+    regFee: "₹1,000 (incl.) + ₹1,500 exam fee",
+    usp: "Faculty from IIM, IIT & top B-Schools",
+    specialMode: "Single",
+    concessions: "—",
+    blockingAmt: "Reg – ₹1,000"
+  },
+  {
+    name: "Shoolini University",
+    abbr: "Shoolini",
+    url: "https://shoolini.online/",
+    location: "Himachal Pradesh",
+    type: "Private University",
+    legacy: 2009,
+    nirf: "—",
+    naac: "A+",
+    intlAccred: "—",
+    ugPrograms: [],
+    ugEligibility: "—",
+    pgPrograms: [],
+    pgEligibility: "—",
+    specialisation: "—",
+    examPattern: "—",
+    passing: "—",
+    loanPartners: [],
+    additionalCourse: "—",
+    regFee: "—",
+    usp: "—",
+    specialMode: "—",
+    concessions: "—",
+    blockingAmt: "—"
+  }
+];
+
+let filtered = [...universities];
+let currentNaac = 'all';
+let currentType = 'all';
+let currentSort = 'default';
+let compareList = [];
+let viewMode = 'grid';
+
+function naacClass(n) {
+  if (n === 'A++') return 'app';
+  if (n === 'A+') return 'ap';
+  return 'a';
+}
+
+function renderCard(u) {
+  const inCompare = compareList.find(c => c.name === u.name);
+  return `
+    <div class="card" onclick="openModal('${u.name.replace(/'/g,"\\'")}')">
+      <div class="card-header">
+        <div class="card-title-group">
+          <div class="univ-name">${u.name}</div>
+          <div class="univ-meta">
+            <span class="tag tag-type">${u.type.replace('University','').replace('To Be','').trim()}</span>
+            <span class="tag tag-naac ${naacClass(u.naac)}">${u.naac || '—'}</span>
+            ${u.intlAccred && u.intlAccred !== '—' ? `<span class="tag" style="background:rgba(26,58,92,0.1);color:var(--accent-2)">${u.intlAccred.split(',')[0].trim()}+</span>` : ''}
+          </div>
+        </div>
+        <div class="abbr-badge">${u.abbr}</div>
+      </div>
+      <div class="card-body">
+        <div class="info-row">
+          <span class="info-label">Location</span>
+          <span class="info-val">${u.location}</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Est.</span>
+          <span class="info-val">${u.legacy}</span>
+        </div>
+        ${u.ugPrograms.length ? `
+        <div>
+          <div class="info-label" style="margin-bottom:5px">UG Programs</div>
+          <div class="programs-list">${u.ugPrograms.map(p=>`<span class="prog-tag">${p}</span>`).join('')}</div>
+        </div>` : ''}
+        ${u.pgPrograms.length ? `
+        <div>
+          <div class="info-label" style="margin-bottom:5px">PG Programs</div>
+          <div class="programs-list">${u.pgPrograms.slice(0,4).map(p=>`<span class="prog-tag">${p}</span>`).join('')}${u.pgPrograms.length>4?`<span class="prog-tag">+${u.pgPrograms.length-4}</span>`:''}</div>
+        </div>` : ''}
+        ${u.usp && u.usp !== '—' ? `<div class="usp-text">${u.usp.slice(0,120)}${u.usp.length>120?'…':''}</div>` : ''}
+      </div>
+      <div class="card-footer">
+        <div>
+          ${u.nirf && u.nirf !== '—' ? `<div class="footer-nirf">NIRF <span>#${u.nirf}</span></div>` : '<div class="footer-nirf" style="color:var(--border-strong)">NIRF —</div>'}
+          ${u.loanPartners.length ? `<div class="footer-item">Loan: <strong>${u.loanPartners.slice(0,2).join(', ')}</strong></div>` : ''}
+        </div>
+        <div style="display:flex;gap:6px;align-items:center">
+          <button onclick="event.stopPropagation();toggleCompare('${u.name.replace(/'/g,"\\'")}',this)" 
+            style="padding:4px 10px;border-radius:4px;font-size:0.72px;cursor:pointer;font-family:inherit;font-size:0.72rem;border:1px solid var(--border-strong);background:${inCompare?'var(--accent-2)':'transparent'};color:${inCompare?'white':'var(--ink-2)'};transition:all 0.12s">
+            ${inCompare?'✓ Added':'+ Compare'}
+          </button>
+          <a href="${u.url}" target="_blank" onclick="event.stopPropagation()" class="visit-btn">Visit →</a>
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderList() {
+  const tbody = document.getElementById('listBody');
+  if (!filtered.length) { tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:2rem;color:var(--ink-3)">No results found.</td></tr>'; return; }
+  tbody.innerHTML = filtered.map(u => `
+    <tr onclick="openModal('${u.name.replace(/'/g,"\\'")}')">
+      <td>${u.name}</td>
+      <td>${u.location}</td>
+      <td style="font-size:0.78rem;color:var(--ink-3)">${u.type}</td>
+      <td>${u.legacy}</td>
+      <td>${u.nirf !== '—' ? '#'+u.nirf : '—'}</td>
+      <td><span class="naac-badge ${naacClass(u.naac)}" style="padding:2px 7px;border-radius:3px;font-size:0.7rem;font-weight:600;background:${u.naac==='A++'?'#d4edde':u.naac==='A+'?'#e8f3ee':'#fdf3e3'};color:${u.naac==='A++'?'#0d4024':u.naac==='A+'?'#1a5c38':'#7a4f10'}">${u.naac||'—'}</span></td>
+      <td style="font-size:0.78rem">${u.ugPrograms.join(', ')||'—'}</td>
+      <td style="font-size:0.78rem">${u.pgPrograms.join(', ')||'—'}</td>
+      <td style="font-size:0.78rem">${u.loanPartners.join(', ')||'—'}</td>
+    </tr>`).join('');
+}
+
+function render() {
+  const grid = document.getElementById('gridView');
+  if (!filtered.length) {
+    grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><div class="empty-icon">🔍</div><p>No universities match your filters.</p></div>';
+  } else {
+    grid.innerHTML = filtered.map(renderCard).join('');
+  }
+  renderList();
+  document.getElementById('resultsCount').textContent = filtered.length + ' result' + (filtered.length===1?'':'s');
+}
+
+function applyFilters() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  filtered = universities.filter(u => {
+    const matchQ = !q || u.name.toLowerCase().includes(q) || u.location.toLowerCase().includes(q)
+      || u.ugPrograms.join(' ').toLowerCase().includes(q)
+      || u.pgPrograms.join(' ').toLowerCase().includes(q)
+      || u.usp.toLowerCase().includes(q);
+    const matchNaac = currentNaac === 'all' || u.naac === currentNaac;
+    const matchType = currentType === 'all' || u.type.toLowerCase().includes(currentType.toLowerCase());
+    return matchQ && matchNaac && matchType;
+  });
+  if (currentSort === 'nirf') filtered.sort((a,b)=>{ const av=isNaN(a.nirf)?9999:a.nirf; const bv=isNaN(b.nirf)?9999:b.nirf; return av-bv; });
+  else if (currentSort === 'legacy') filtered.sort((a,b)=>a.legacy-b.legacy);
+  else if (currentSort === 'name') filtered.sort((a,b)=>a.name.localeCompare(b.name));
+  render();
+}
+
+document.querySelectorAll('[data-naac]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-naac]').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    currentNaac = btn.dataset.naac;
+    applyFilters();
+  });
+});
+document.getElementById('typeFilter').addEventListener('change', e => { currentType = e.target.value; applyFilters(); });
+document.getElementById('sortFilter').addEventListener('change', e => { currentSort = e.target.value; applyFilters(); });
+document.getElementById('searchInput').addEventListener('input', applyFilters);
+
+document.getElementById('gridViewBtn').addEventListener('click', () => {
+  viewMode = 'grid';
+  document.getElementById('gridViewBtn').classList.add('active');
+  document.getElementById('listViewBtn').classList.remove('active');
+  document.getElementById('gridView').style.display = '';
+  document.getElementById('listView').classList.remove('active');
+});
+document.getElementById('listViewBtn').addEventListener('click', () => {
+  viewMode = 'list';
+  document.getElementById('listViewBtn').classList.add('active');
+  document.getElementById('gridViewBtn').classList.remove('active');
+  document.getElementById('gridView').style.display = 'none';
+  document.getElementById('listView').classList.add('active');
+  renderList();
+});
+
+function toggleCompare(name, btn) {
+  const u = universities.find(x=>x.name===name);
+  const idx = compareList.findIndex(x=>x.name===name);
+  if (idx > -1) {
+    compareList.splice(idx,1);
+    if (btn) { btn.style.background='transparent'; btn.style.color='var(--ink-2)'; btn.textContent='+ Compare'; }
+  } else {
+    if (compareList.length >= 4) { alert('You can compare up to 4 universities.'); return; }
+    compareList.push(u);
+    if (btn) { btn.style.background='var(--accent-2)'; btn.style.color='white'; btn.textContent='✓ Added'; }
+  }
+  updateCompareBar();
+}
+
+function updateCompareBar() {
+  const bar = document.getElementById('compareBar');
+  const items = document.getElementById('compareItems');
+  if (!compareList.length) { bar.classList.remove('visible'); return; }
+  bar.classList.add('visible');
+  items.innerHTML = compareList.map(u=>`
+    <div class="compare-chip">
+      <span>${u.abbr}</span>
+      <button onclick="toggleCompare('${u.name.replace(/'/g,"\\'")}')">✕</button>
+    </div>`).join('');
+}
+
+document.getElementById('clearCompare').addEventListener('click', () => {
+  compareList = [];
+  updateCompareBar();
+  render();
+});
+
+document.getElementById('goCompare').addEventListener('click', showCompare);
+
+function showCompare() {
+  if (compareList.length < 2) { alert('Select at least 2 universities to compare.'); return; }
+  const rows = [
+    ['Location', u=>u.location],
+    ['Type', u=>u.type],
+    ['Established', u=>u.legacy],
+    ['NIRF Rank', u=>u.nirf!=='—'?'#'+u.nirf:'—'],
+    ['NAAC', u=>u.naac],
+    ['Intl. Accreditation', u=>u.intlAccred],
+    ['UG Programs', u=>u.ugPrograms.join(', ')||'—'],
+    ['UG Eligibility', u=>u.ugEligibility],
+    ['PG Programs', u=>u.pgPrograms.join(', ')||'—'],
+    ['PG Eligibility', u=>u.pgEligibility],
+    ['Specialisations', u=>u.specialisation],
+    ['Exam Pattern', u=>u.examPattern],
+    ['Passing Criteria', u=>u.passing],
+    ['Loan Partners', u=>u.loanPartners.join(', ')||'—'],
+    ['Reg. Fee', u=>u.regFee],
+    ['Specialisation Mode', u=>u.specialMode],
+    ['USP', u=>u.usp]
+  ];
+  const modal = document.getElementById('modal');
+  modal.innerHTML = `
+    <div class="modal-top">
+      <div>
+        <div class="modal-title">Side-by-Side Comparison</div>
+        <div class="modal-subtitle">${compareList.map(u=>u.name).join(' vs ')}</div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" style="padding:1.25rem;overflow-x:auto">
+      <table class="compare-table">
+        <thead><tr>
+          <th class="row-label">Attribute</th>
+          ${compareList.map(u=>`<th class="univ-header">${u.name}</th>`).join('')}
+        </tr></thead>
+        <tbody>
+          ${rows.map(([label,fn])=>`<tr>
+            <td class="row-label">${label}</td>
+            ${compareList.map(u=>`<td>${fn(u)||'—'}</td>`).join('')}
+          </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>`;
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function openModal(name) {
+  const u = universities.find(x=>x.name===name);
+  if (!u) return;
+  const modal = document.getElementById('modal');
+  modal.innerHTML = `
+    <div class="modal-top">
+      <div>
+        <div class="modal-title">${u.name}</div>
+        <div class="modal-subtitle">${u.type} &nbsp;·&nbsp; ${u.location} &nbsp;·&nbsp; Est. ${u.legacy}</div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-section">
+        <div class="section-title">Accreditation & Rankings</div>
+        <div class="modal-grid">
+          <div class="modal-field"><div class="mf-label">NAAC Grade</div><div class="mf-val">${u.naac||'—'}</div></div>
+          <div class="modal-field"><div class="mf-label">NIRF Rank</div><div class="mf-val">${u.nirf!=='—'?'#'+u.nirf:'Not ranked'}</div></div>
+          <div class="modal-field"><div class="mf-label">Website</div><div class="mf-val"><a href="${u.url}" target="_blank">${u.url}</a></div></div>
+          <div class="modal-field"><div class="mf-label">Specialisation Mode</div><div class="mf-val">${u.specialMode}</div></div>
+        </div>
+        ${u.intlAccred && u.intlAccred !== '—' ? `
+        <div style="margin-top:0.85rem">
+          <div class="mf-label" style="margin-bottom:6px">International Accreditations</div>
+          <div class="accred-chips">${u.intlAccred.split(',').map(a=>`<span class="accred-chip">${a.trim()}</span>`).join('')}</div>
+        </div>` : ''}
+      </div>
+
+      ${u.ugPrograms.length || u.pgPrograms.length ? `
+      <div class="modal-section">
+        <div class="section-title">Programs Offered</div>
+        ${u.ugPrograms.length ? `
+        <div style="margin-bottom:1rem">
+          <div class="mf-label" style="margin-bottom:6px">Undergraduate (UG)</div>
+          <div class="programs-list">${u.ugPrograms.map(p=>`<span class="prog-tag">${p}</span>`).join('')}</div>
+          <div class="mf-val" style="margin-top:6px;font-size:0.78rem;color:var(--ink-3)">Eligibility: ${u.ugEligibility}</div>
+        </div>` : ''}
+        ${u.pgPrograms.length ? `
+        <div>
+          <div class="mf-label" style="margin-bottom:6px">Postgraduate (PG)</div>
+          <div class="programs-list">${u.pgPrograms.map(p=>`<span class="prog-tag">${p}</span>`).join('')}</div>
+          <div class="mf-val" style="margin-top:6px;font-size:0.78rem;color:var(--ink-3)">Eligibility: ${u.pgEligibility}</div>
+        </div>` : ''}
+      </div>` : ''}
+
+      ${u.specialisation && u.specialisation !== '—' ? `
+      <div class="modal-section">
+        <div class="section-title">Unique Specialisations</div>
+        <div class="mf-val">${u.specialisation}</div>
+      </div>` : ''}
+
+      <div class="modal-section">
+        <div class="section-title">Examination & Assessment</div>
+        <div class="modal-grid">
+          <div class="modal-field"><div class="mf-label">Exam Pattern</div><div class="mf-val">${u.examPattern||'—'}</div></div>
+          <div class="modal-field"><div class="mf-label">Passing Criteria</div><div class="mf-val">${u.passing||'—'}</div></div>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <div class="section-title">Fees & Financial</div>
+        <div class="fee-box">
+          <div class="fee-item"><div class="fee-lbl">Reg. / Application Fee</div><div class="fee-amt">${u.regFee||'—'}</div></div>
+          <div class="fee-item"><div class="fee-lbl">Blocking Amount</div><div class="fee-amt">${u.blockingAmt||'—'}</div></div>
+          ${u.concessions && u.concessions!=='—'?`<div class="fee-item"><div class="fee-lbl">Concessions</div><div class="fee-amt" style="font-size:0.85rem">${u.concessions}</div></div>`:''}
+        </div>
+        ${u.loanPartners.length ? `
+        <div style="margin-top:0.85rem">
+          <div class="mf-label" style="margin-bottom:6px">Loan Partners</div>
+          <div class="loan-list">${u.loanPartners.map(l=>`<span class="loan-chip">${l}</span>`).join('')}</div>
+        </div>` : ''}
+      </div>
+
+      ${u.usp && u.usp !== '—' ? `
+      <div class="modal-section">
+        <div class="section-title">Key USPs</div>
+        <div class="usp-modal">${u.usp}</div>
+      </div>` : ''}
+
+      ${u.additionalCourse && u.additionalCourse !== '—' ? `
+      <div class="modal-section">
+        <div class="section-title">Additional Courses / Benefits</div>
+        <div class="mf-val">${u.additionalCourse}</div>
+      </div>` : ''}
+    </div>`;
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+}
+document.getElementById('modalOverlay').addEventListener('click', e => {
+  if (e.target === document.getElementById('modalOverlay')) closeModal();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+render();
+</script>
+</body>
+</html>
